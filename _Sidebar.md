@@ -1,26 +1,22 @@
 **[Overview](#Overview)**  
 **[Features](#Features)**  
 **[Installation](#Installation)**  
-
-**[2. Installation](#Installation)**  
-**[3. APIs](#APIs)**  
-- [.getOid()](#API_getOid)
-- [.oidKey()](#API_oidKey)
-- [.oidNum()](#API_oidNum)
-- [.getRid()](#API_getRid)
-- [.ridKey()](#API_ridKey)
-- [.ridNum()](#API_ridNum)
-- [.getRspCode()](#API_getRspCode)
-- [.rspCodeKey()](#API_rspCodeKey)
-- [.rspCodeNum()](#API_rspCodeNum)
-- [.getCmd()](#API_getCmd)
-- [.cmdKey()](#API_cmdKey)
-- [.cmdNum()](#API_cmdNum)
-- [.createPath()](#API_createPath)
-- [.slashPath()](#API_slashPath)
-- [.dotPath()](#API_dotPath)
-- [.pathItems()](#API_pathItems)
-- [.buildPathValuePairs()](#API_buildPathValuePairs)
-- [.isGoodResponse()](#API_isGoodResponse)
-- [.getAccessCtrl()](#API_getAccessCtrl)
-- [.jsonify()](#API_jsonify)
+**[Usage](#Usage)**  
+**[APIs](#APIs)**  
+- [DChunks()](#API_DChunks)
+- [Rule()](#API_Rule)
+- [join()](#API_join)
+- [compile()](#API_compile)
+**[Rule Object](#Rule_Object)**  
+- [.squash()](#API_squash)
+- [.clause()](#API_clause)
+- [.repeat()](#API_repeat)
+**[Pre-installed Rules](#API_preRules)**  
+- [8-bit integer](#Rule_int8)
+- [16-bit integer](#Rule_int16)
+- [32-bit integer](#Rule_int32)
+- [64-bit integer](#Rule_int64)
+- [32-bit float](#Rule_float32)
+- [64-bit double](#Rule_double64)
+- [Buffer](#Rule_buffer)
+- [String](#Rule_string)
