@@ -6,11 +6,13 @@
 - [DChunks()](#API_DChunks)
 - [Rule()](#API_Rule)
 - [join()](#API_join)
-- [compile()](#API_compile)
+- [compile()](#API_compile)  
+
 **[Rule Object](#Rule_Object)**  
 - [.squash()](#API_squash)
 - [.clause()](#API_clause)
-- [.repeat()](#API_repeat)
+- [.repeat()](#API_repeat)  
+
 **[Pre-installed Rules](#API_preRules)**  
 - [8-bit integer](#Rule_int8)
 - [16-bit integer](#Rule_int16)
