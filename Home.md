@@ -1,3 +1,10 @@
+# Dissolve-chunks
+A declarative parser generator based on dissolve.  
+
+[![Travis branch](https://img.shields.io/travis/simenkid/dissolve-chunks/master.svg?maxAge=2592000)](https://travis-ci.org/simenkid/dissolve-chunks)
+[![npm](https://img.shields.io/npm/v/dissolve-chunks.svg?maxAge=2592000)](https://www.npmjs.com/package/dissolve-chunks)
+[![npm](https://img.shields.io/npm/l/dissolve-chunks.svg?maxAge=2592000)](https://www.npmjs.com/package/dissolve-chunks)
+
 <a name="Overiew"></a>
 Overview
 --------
@@ -197,20 +204,29 @@ var parser = DChunks().join(chunkRules1).join(chunkRule2).join(chunkRule3).compi
 
 <br /> 
 
+<a name="APIs"></a>
 APIs
 -------
+
+<a name="API_DChunks"></a>
 ### DChunks()
 
 This returns an instance of the *dissolve-chunks*.  
 
+*************************************************
+<a name="API_Rule"></a>
 ### .Rule()
 
 This method returns the [*rule object (ru)*](#Rule_Object) which is a singleton in **DChunks**. The rule object provides you with many pre-installed rules and two useful methods. You can use `ru.squash()` to combine some parsing rules into a single one, and use `ru.clause()` to define you own parsing rule.  
 
+*************************************************
+<a name="API_join"></a>
 ### .join(rules)
 
 This chainable method allows you to concat the rules sequentially. The argument `rules` can be a single rule or an array of rules.  
 
+*************************************************
+<a name="API_compile"></a>
 ### .compile([option])
 
 After all the rules are joined in the parsing process, just invoke the method `.compile()` to get your parser. 
@@ -230,7 +246,9 @@ var DChunks = require('dissolve-chunks'),
 ```
 <br /> 
 
-### .squash([ name, ] rules)
+*************************************************
+<a name="API_squash"></a>
+### .squash([name,] rules)
 
 The `squash()` allows you to combine a series of rules into a single one. The argument `rules` can be a single rule or an array of rules.
 
@@ -269,7 +287,9 @@ var chunkRules = [
 
 <br /> 
 
-### .clause([ ruleName, ] ruleFn)
+*************************************************
+<a name="API_clause"></a>
+### .clause([ruleName,] ruleFn)
 
 This method allows you to create your own parsing rule. The `ruleFn` is a function, and what you are doing in the ruleFn is just like writing a **Dissolve** thing.
 Let's say we have a string that is formatted in binary with a uint32 preceding field 'len', and we can create a rule `myStringRule` for parsing such a formatted string like:
@@ -297,17 +317,30 @@ var myStringRule = ru.clause('lovelyString', function (name) {
 var chunkRules = [ ..., ru.lovelyString('foo_key'), ... ];
 ```
 
+*************************************************
+<a name="API_repeat"></a>
+### .repeat(name, ruleFn [, times])
+Make a rule of parsing an array by repeating the given **rule function**, e.g. `ru.uint8` (not `ru.uint8('xyz')`).  
+
+* If the `times` is given as a *number*, then the `ruleFn` will be repeated according to the `times`.
+* If the `times` is given as a *string*, it indicates the type of the precdeing 'len' field. The `ruleFn` will be repeated according to the parsed `len` number. The argument `times` only accepts strings such as `'uint8'`, `'uint16'`, `'uint16le'`, `'uint16be'`, `'uint32'`, `'uint32le'`, `'uint32be'`, `'uint64'`, `'uint64le'`, and `'uint64be'`.
+* If `times` is absent, the `ruleFn` will be repeated according to the preceding `len` that is typed as an uint8 number. This is the default behavior of repeat().
+
+
 <br /> 
 
-### Pre-installed rules
+<a name="API_preRules"></a>
+## Pre-installed rules
 *Note: LE (little endian), BE (big endian)  
 
-##### 8-bit integer
+<a name="Rule_int8"></a>
+### 8-bit integer
 * `int8(name)`      - rule of parsing a signed 8 bit integer
 * `sint8(name)`     - rule of parsing a signed 8 bit integer
 * `uint8(name)`     - rule of parsing an unsigned 8 bit integer
 
-##### 16-bit integer 
+<a name="Rule_int16"></a>
+### 16-bit integer 
 * `int16(name)`     - rule of parsing a signed, LE 16 bit integer
 * `int16le(name)`   - rule of parsing a signed, LE 16 bit integer
 * `int16be(name)`   - rule of parsing a signed, BE 16 bit integer
@@ -318,7 +351,8 @@ var chunkRules = [ ..., ru.lovelyString('foo_key'), ... ];
 * `uint16le(name)`  - rule of parsing an unsigned, LE 16 bit integer
 * `uint16be(name)`  - rule of parsing an unsigned, BE 16 bit integer
 
-##### 32-bit integer
+<a name="Rule_int32"></a>
+#### 32-bit integer
 * `int32(name)`     - rule of parsing a signed, LE 32 bit integer
 * `int32le(name)`   - rule of parsing a signed, LE 32 bit integer
 * `int32be(name)`   - rule of parsing a signed, BE 32 bit integer
@@ -329,7 +363,8 @@ var chunkRules = [ ..., ru.lovelyString('foo_key'), ... ];
 * `uint32le(name)`  - rule of parsing an unsigned, LE 32 bit integer
 * `uint32be(name)`  - rule of parsing an unsigned, BE 32 bit integer
 
-##### 64-bit integer
+<a name="Rule_int64"></a>
+### 64-bit integer
 * `int64(name)`     - rule of parsing a signed, LE 64 bit integer
 * `int64le(name)`   - rule of parsing a signed, LE 64 bit integer
 * `int64be(name)`   - rule of parsing a signed, BE 64 bit integer
@@ -340,27 +375,27 @@ var chunkRules = [ ..., ru.lovelyString('foo_key'), ... ];
 * `uint64le(name)`  - rule of parsing an unsigned, LE 64 bit integer
 * `uint64be(name)`  - rule of parsing an unsigned, BE 64 bit integer
 
-##### 32-bit float and 64-bit double
+<a name="Rule_float32"></a>
+### 32-bit float
 * `floatbe(name)`   - rule of parsing a BE 32 bit float
 * `floatle(name)`   - rule of parsing a LE 32 bit float
+
+<a name="Rule_double64"></a>
+### 64-bit double
 * `doublebe(name)`  - rule of parsing a BE 64 bit double
 * `doublele(name)`  - rule of parsing a LE 64 bit double
 
-##### Buffer
+<a name="Rule_buffer"></a>
+### Buffer
 * `buffer(name, length)`     - rule of parsing a buffer with length
 * `bufferPreLenUint8(name)`  - rule of parsing a buffer with a peceding uint8 'len' field
 * `bufferPreLenUint16(name)` - rule of parsing a buffer with a peceding uint16 'len' field
 
-##### String
+<a name="Rule_string"></a>
+### String
 * `string(name, length)`     - rule of parsing a string with length
 * `stringPreLenUint8(name)`  - rule of parsing a string with a peceding uint8 'len' field
 * `stringPreLenUint16(name)` - rule of parsing a string with a peceding uint8 'len' field
-
-##### Repeat
-* `repeat(name, ruleFn [, times])` - rule of parsing an array by repeating the given **rule function**, e.g. `ru.uint8` (not `ru.uint8('xyz')`).
-    * If the `times` is given as a *number*, then the `ruleFn` will be repeated according to the `times`.
-    * If the `times` is given as a *string*, it indicates the type of the precdeing 'len' field. The `ruleFn` will be repeated according to the parsed `len` number. The argument `times` only accepts strings such as `'uint8'`, `'uint16'`, `'uint16le'`, `'uint16be'`, `'uint32'`, `'uint32le'`, `'uint32be'`, `'uint64'`, `'uint64le'`, and `'uint64be'`.
-    * If `times` is absent, the `ruleFn` will be repeated according to the preceding `len` that is typed as an uint8 number. This is the default behavior of repeat().
 
 
 License
