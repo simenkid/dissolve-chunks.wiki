@@ -1,10 +1,3 @@
-# Dissolve-chunks
-A declarative parser generator based on dissolve.  
-
-[![Travis branch](https://img.shields.io/travis/simenkid/dissolve-chunks/master.svg?maxAge=2592000)](https://travis-ci.org/simenkid/dissolve-chunks)
-[![npm](https://img.shields.io/npm/v/dissolve-chunks.svg?maxAge=2592000)](https://www.npmjs.com/package/dissolve-chunks)
-[![npm](https://img.shields.io/npm/l/dissolve-chunks.svg?maxAge=2592000)](https://www.npmjs.com/package/dissolve-chunks)
-
 <a name="Overiew"></a>
 Overview
 --------
@@ -31,6 +24,8 @@ parser.on('parsed', function (result) {
 });
 ```
   
+<br />
+
 <a name="Features"></a>
 Features
 --------
@@ -39,6 +34,8 @@ Features
 * More manageable by cutting the targeting data into smaller chunks and defining the rules for each of them.  
 * You can squash some rules into a single rule by using `squash([name,] rules)`. If `name` is specified while squashing, the **DChunks** will automatically put the parsed result under that namespace. It's handy.  
 * Making a parser is mostly just about declaring rules. Integrating and compiling the parsing rules is easy.  
+
+<br />
 
 <a name="Installation"></a>
 Installation
@@ -396,12 +393,16 @@ Make a rule of parsing an array by repeating the given **rule function**, e.g. `
 * `string(name, length)`     - rule of parsing a string with length
 * `stringPreLenUint8(name)`  - rule of parsing a string with a peceding uint8 'len' field
 * `stringPreLenUint16(name)` - rule of parsing a string with a peceding uint8 'len' field
+  
 
+<br />
 
 License
 -------
 
 MIT
+
+<br />
 
 Contact
 -------
