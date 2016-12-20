@@ -5,7 +5,7 @@ A declarative parser generator based on dissolve.
 [![npm](https://img.shields.io/npm/v/dissolve-chunks.svg?maxAge=2592000)](https://www.npmjs.com/package/dissolve-chunks)
 [![npm](https://img.shields.io/npm/l/dissolve-chunks.svg?maxAge=2592000)](https://www.npmjs.com/package/dissolve-chunks)
 
-
+<a name="Overiew"></a>
 Overview
 --------
 
@@ -30,7 +30,8 @@ parser.on('parsed', function (result) {
     console.log(result);
 });
 ```
-
+  
+<a name="Features"></a>
 Features
 --------
 
@@ -39,6 +40,7 @@ Features
 * You can squash some rules into a single rule by using `squash([name,] rules)`. If `name` is specified while squashing, the **DChunks** will automatically put the parsed result under that namespace. It's handy.  
 * Making a parser is mostly just about declaring rules. Integrating and compiling the parsing rules is easy.  
 
+<a name="Installation"></a>
 Installation
 ------------
 
@@ -48,6 +50,7 @@ Available via [npm](http://npmjs.org/):
 
 <br /> 
 
+<a name="Usage"></a>
 Usage
 --------
 
