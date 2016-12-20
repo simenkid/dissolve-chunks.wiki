@@ -4,9 +4,9 @@
 **[Usage](#Usage)**  
 **[APIs](#APIs)**  
 - [DChunks()](#API_DChunks)
-- [Rule()](#API_Rule)
-- [join()](#API_join)
-- [compile()](#API_compile)  
+- [.Rule()](#API_Rule)
+- [.join()](#API_join)
+- [.compile()](#API_compile)  
 
 **[Rule Object](#Rule_Object)**  
 - [.squash()](#API_squash)
