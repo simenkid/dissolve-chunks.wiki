@@ -210,20 +210,23 @@ APIs
 
 This returns an instance of the *dissolve-chunks*.  
 
-*************************************************
 <a name="API_Rule"></a>
+<br /> 
+*************************************************
 ### .Rule()
 
 This method returns the [*rule object (ru)*](#Rule_Object) which is a singleton in **DChunks**. The rule object provides you with many pre-installed rules and two useful methods. You can use `ru.squash()` to combine some parsing rules into a single one, and use `ru.clause()` to define you own parsing rule.  
 
-*************************************************
 <a name="API_join"></a>
+<br /> 
+*************************************************
 ### .join(rules)
 
 This chainable method allows you to concat the rules sequentially. The argument `rules` can be a single rule or an array of rules.  
 
-*************************************************
 <a name="API_compile"></a>
+<br /> 
+*************************************************
 ### .compile([option])
 
 After all the rules are joined in the parsing process, just invoke the method `.compile()` to get your parser. 
@@ -243,8 +246,9 @@ var DChunks = require('dissolve-chunks'),
 ```
 <br /> 
 
-*************************************************
 <a name="API_squash"></a>
+<br /> 
+*************************************************
 ### .squash([name,] rules)
 
 The `squash()` allows you to combine a series of rules into a single one. The argument `rules` can be a single rule or an array of rules.
@@ -282,10 +286,9 @@ var chunkRules = [
 ];
 ```
 
-<br /> 
-
-*************************************************
 <a name="API_clause"></a>
+<br /> 
+*************************************************
 ### .clause([ruleName,] ruleFn)
 
 This method allows you to create your own parsing rule. The `ruleFn` is a function, and what you are doing in the ruleFn is just like writing a **Dissolve** thing.
@@ -314,8 +317,9 @@ var myStringRule = ru.clause('lovelyString', function (name) {
 var chunkRules = [ ..., ru.lovelyString('foo_key'), ... ];
 ```
 
-*************************************************
 <a name="API_repeat"></a>
+<br /> 
+*************************************************
 ### .repeat(name, ruleFn [, times])
 Make a rule of parsing an array by repeating the given **rule function**, e.g. `ru.uint8` (not `ru.uint8('xyz')`).  
 
